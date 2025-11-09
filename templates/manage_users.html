@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Utilisateurs</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestion des Utilisateurs</h1>
+        
+        <!-- Form to add/update users -->
+        <form method="POST">
+            <h2>Ajouter/Modifier un Utilisateur</h2>
+            <label for="username">Nom d'utilisateur:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Mot de passe:</label>
+            <input type="password" id="password" name="password">
+
+            <label for="role">Rôle:</label>
+            <select id="role" name="role">
+                <option value="user">Utilisateur</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <button type="submit" name="action" value="add">Ajouter</button>
+            <button type="submit" name="action" value="update">Modifier</button>
+        </form>
+
+        <!-- Form to delete a user -->
+        <form method="POST">
+            <h2>Supprimer un Utilisateur</h2>
+            <label for="username-delete">Nom d'utilisateur:</label>
+            <input type="text" id="username-delete" name="username" required>
+
+            <button type="submit" name="action" value="delete">Supprimer</button>
+        </form>
+
+        <!-- Display list of users -->
+        <h2>Liste des Utilisateurs</h2>
+        <ul>
+            {% for user in users %}
+    <tr>
+        <td>{{ user['username'] }}</td>
+        <td>{{ user['role'] }}</td>
+        <td>{{ user['password'] }}</td>
+    </tr>
+{% endfor %}
+
+        </ul>
+
+        <a href="{{ url_for('admin_dashboard') }}">Retour au tableau de bord admin</a>
+    </div>
+</body>
+</html>

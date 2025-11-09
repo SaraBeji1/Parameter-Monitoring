@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function fetchData() {
+            fetch('/data', {
+                method: 'GET'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.temperature !== null && data.humidity !== null) {
+                    document.getElementById('temperature').textContent = data.temperature + ' °C';
+                    document.getElementById('humidity').textContent = data.humidity + ' %';
+                    
+                    // Mise à jour du thermomètre avec la température
+                    updateThermometer(data.temperature);
+                    
+                    // Vérification des seuils
+                    checkThresholds(data.temperature, data.humidity);
+                } else {
+                    document.getElementById('error').textContent = 'Impossible de lire les données du capteur.';
+                }
+            })
+            .catch(error => {
+                document.getElementById('error').textContent = '';
+            });
+        }
+
+        function checkThresholds(temperature, humidity) {
+            const temperatureThreshold = 30; // seuil de température
+            const humidityThreshold = 70; // seuil d'humidité
+
+            let alertMessage = '';
+
+            if (temperature > temperatureThreshold) {
+                alertMessage += `Alerte : Température élevée (${temperature} °C) !\n`;
+            }
+            if (humidity > humidityThreshold) {
+                alertMessage += `Alerte : Humidité élevée (${humidity} %) !\n`;
+            }
+            if (alertMessage) {
+                document.getElementById('alert').textContent = alertMessage;
+            } else {
+                document.getElementById('alert').textContent = '';
+            }
+        }
+
+        setInterval(fetchData, 2000);
+
+        // Toggle the dashboard visibility
+        function toggleDashboard() {
+            document.getElementById('dashboard').classList.toggle('active');
+        }
+    </script>
+</head>
+<body>
+    <button class="toggle-btn" onclick="toggleDashboard()">☰ Open Dashboard</button>
+    <div class="container">
+        <h1>Dashboard Admin</h1>
+        <div id="sensor-data">
+            <p><strong>Température :</strong> <span id="temperature">--</span></p>
+            <p><strong>Humidité :</strong> <span id="humidity">--</span></p>
+            <p id="error"></p>
+            <p id="alert" style="color: red;"></p> <!-- Section d'alerte -->
+        </div>
+        <button onclick="fetchData()">Refresh</button>
+    </div>
+
+    <!-- Hidden Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-content">
+            <p><strong>Username:</strong> {{ session['username'] }}</p>
+            <p><strong>Role:</strong> {{ session['role'] }}</p>
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+
+            {% if session.get('role') == 'admin' %}
+            <div class="admin-actions">
+                <a href="{{ url_for('manage_users') }}" class="btn">Manage Users</a>
+            </div>
+        {% endif %}
+        </div>
+        <button class="toggle-btn" onclick="toggleDashboard()">☰ Close Dashboard</button>
+    </div>
+</body>
+</html>

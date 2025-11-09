@@ -1,0 +1,176 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f6fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #333;
+}
+
+.container {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #2f3640;
+}
+
+#sensor-data {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#sensor-data p {
+  font-size: 1.5rem;
+  background-color: #f1f2f6;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  color: #2f3640;
+}
+
+#temperature {
+  color: #e84118;
+}
+
+#humidity {
+  color: #0097e6;
+}
+
+#error {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: red;
+}
+
+/* Bouton d'actualisation (au cas où) */
+button {
+  background-color: #d137c4;
+  color: #d137c4;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #d137c4;
+}
+
+/* Adaptabilité pour les petits écrans */
+@media (max-width: 768px) {
+  .container {
+      padding: 20px;
+  }
+
+  h1 {
+      font-size: 1.5rem;
+  }
+
+  #sensor-data p {
+      font-size: 1.2rem;
+  }
+
+  button {
+      padding: 10px;
+      font-size: 0.9rem;
+  }
+}
+/* Style pour le conteneur du formulaire */
+.container {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  margin-top: 100px;
+  font-family: 'Arial', sans-serif;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #2f3640;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Style moderne pour les labels */
+/* Cible les labels à l'intérieur de la classe form-group */
+.label {
+  display: inline-block;
+  width: 100px;   /* Largeur du label */
+  height: 100px;  /* Hauteur du label égale à la largeur pour un cercle */
+  line-height: 100px;  /* Centrer le texte verticalement */
+  text-align: center;  /* Centrer le texte horizontalement */
+  border-radius: 50%;  /* Bordure arrondie pour un cercle parfait */
+  background-color: #0984e3;
+  color: white;
+  font-weight: bold;
+}
+
+
+/* Style pour les champs de saisie */
+input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 5px;
+  font-size: 1rem;
+  border: 2px solid #dfe6e9;
+  border-radius: 30px;  /* Augmentation de la bordure arrondie */
+  background-color: #f5f6fa;
+  transition: border-color 0.3s ease;
+  outline: none;
+}
+
+/* Effet moderne sur focus */
+input:focus {
+  border-color: #0984e3;  /* Change la couleur de la bordure en bleu lors du focus */
+  box-shadow: 0 0 5px rgba(9, 132, 227, 0.5);  /* Légère ombre pour mettre en valeur le champ */
+}
+
+/* Style pour le bouton */
+button {
+  background-color: #0984e3;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;  /* Transition pour effet moderne */
+}
+
+button:hover {
+  background-color: #74b9ff;  /* Change la couleur du bouton lors du survol */
+  transform: translateY(-2px);  /* Léger mouvement vers le haut lors du hover */
+}
+
+.alert {
+  color: red;
+  margin-top: 20px;
+  font-size: 1rem;
+  text-align: center;
+}
